@@ -72,6 +72,18 @@
   }
   @keyframes rise { to { transform: translateY(-115vh) rotate(35deg); opacity: 0; } }
   @keyframes beat { 50% { transform: scale(1.22); } }
+  .music-wrap { margin: 24px auto 18px; max-width: 420px; }
+  .music-title { color: #a94f66; font-size: 17px; margin: 0 0 12px; }
+  .spotify-player { display: block; width: 100%; height: 152px; border: 0; border-radius: 14px; }
+  .song-lines { margin: 24px auto 22px; display: grid; gap: 13px; }
+  .song-line {
+    margin: 0 auto; max-width: 100%; color: #875563; font-style: italic;
+    font-size: 16px; line-height: 1.7; opacity: 0;
+    animation: line-in .9s ease forwards;
+  }
+  .song-line:nth-child(2) { animation-delay: 1.8s; }
+  .music-launch { margin: 4px auto 14px; }
+  @keyframes line-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; } }
 </style>
 </head>
@@ -93,19 +105,32 @@
 كنت صاحب جدع و بعدها بقيت حبيبي و روحي و حياتي كلها ي قلبي و عيوني انا بحبك جدا جدا و اوعا تفك اني ممكن ابطل احبك او حبي ليك يقل مهما ببقا مدايقه منك او مدايقه عمتا عمر حبي ما بيقل ليك 
 بحبك قد الدنياا و قد البحر و سماكاتوو✨️❤️❤️❤️</div>
     <div class="letter-title signature-title">FROM YOUR ONLY LOVE: SAMA</div>
-    <p style="margin:17px auto 20px">Press play and enjoy your little surprise.</p>
-    <button id="song">Listen to your song ♫</button>
+    <div class="song-lines" aria-label="A little note for you">
+      <p class="song-line">Somehow, every little thing reminds me of you.</p>
+      <p class="song-line">You're my favorite part of every universe.</p>
+    </div>
+    <div class="music-wrap">
+      <button id="showMusic" class="music-launch">Play our song ♡</button>
+      <div id="musicPlayer" class="hidden">
+        <div class="music-title">Honeybee · Olivia Rodrigo ♡</div>
+        <iframe class="spotify-player"
+          src="https://open.spotify.com/embed/track/4kX7xkopoXZCfE1D6fNwl2?utm_source=generator&theme=0"
+          title="Honeybee on Spotify"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+      </div>
+    </div>
   </div>
   <div class="small">made with a little extra love</div>
 </main>
 <script>
-  const spotify = "https://open.spotify.com/track/32ShlHZGBYLoybP9pdb87z?si=1BGNfJPER_Oi21yfMzem4g";
   document.getElementById("surprise").addEventListener("click", () => {
     document.getElementById("surprise").classList.add("hidden");
     document.getElementById("after").classList.remove("hidden");
   });
-  document.getElementById("song").addEventListener("click", () => {
-    window.open(spotify, "_blank", "noopener,noreferrer");
+  document.getElementById("showMusic").addEventListener("click", () => {
+    document.getElementById("showMusic").classList.add("hidden");
+    document.getElementById("musicPlayer").classList.remove("hidden");
   });
   const symbols = ["♡", "♥", "✿"];
   for (let i = 0; i < 18; i++) {
