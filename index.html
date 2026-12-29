@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9e8">
+<title>A little something for Anas ♡</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow: hidden;
+    display: grid; place-items: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #653b45;
+    background:
+      radial-gradient(circle at 15% 20%, #fff8f2 0 2px, transparent 3px),
+      radial-gradient(circle at 80% 75%, #fff8f2 0 2px, transparent 3px),
+      linear-gradient(145deg, #fff7f0, #f3d9dc 55%, #e9c5cc);
+    background-size: 70px 70px, 90px 90px, auto;
+  }
+  .glow {
+    position: fixed; width: 330px; height: 330px; border-radius: 50%;
+    background: #fff7f2; filter: blur(70px); opacity: .55;
+    top: 12%; left: 50%; transform: translateX(-50%);
+  }
+  .card {
+    position: relative; z-index: 2; width: min(90vw, 430px);
+    padding: 42px 27px 36px; text-align: center;
+    border: 1px solid rgba(255,255,255,.8); border-radius: 28px;
+    background: rgba(255, 250, 246, .78);
+    box-shadow: 0 22px 70px rgba(112, 59, 72, .15);
+    backdrop-filter: blur(12px);
+  }
+  .eyebrow { letter-spacing: 4px; text-transform: uppercase; font: 10px Arial, sans-serif; color: #a66d79; }
+  h1 { font-size: clamp(32px, 9vw, 43px); font-weight: normal; margin: 19px 0 12px; }
+  .heart { color: #a94f66; font-size: 24px; animation: beat 1.5s infinite; display: inline-block; }
+  p { font-size: 16px; line-height: 1.8; color: #89616a; margin: 0 auto 26px; max-width: 290px; }
+  button {
+    border: 0; border-radius: 999px; padding: 15px 24px;
+    background: #874b5b; color: #fff8f4; font: 14px Arial, sans-serif;
+    letter-spacing: .5px; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(135,75,91,.23);
+    transition: transform .2s, background .2s;
+  }
+  button:hover { transform: translateY(-2px); background: #713c4c; }
+  .small { margin-top: 20px; font-size: 12px; color: #b1848c; }
+  .flower { font-size: 35px; margin-bottom: 10px; }
+  .hidden { display: none; }
+  .note { margin-top: 20px; font-style: italic; color: #875563; font-size: 17px; line-height: 1.7; }
+  .float {
+    position: fixed; z-index: 1; bottom: -40px; color: rgba(153,76,99,.42);
+    animation: rise linear infinite; pointer-events: none;
+  }
+  @keyframes rise { to { transform: translateY(-115vh) rotate(35deg); opacity: 0; } }
+  @keyframes beat { 50% { transform: scale(1.22); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main class="card">
+  <div class="flower">🌷</div>
+  <div class="eyebrow">a little something for</div>
+  <h1>Hey, Anas <span class="heart">♡</span></h1>
+  <p>I made this little corner of the internet just for you.</p>
+  <button id="surprise">Tap for your surprise ♡</button>
+  <div id="after" class="hidden">
+    <div class="note">Some songs just make me think of you.<br>So this one is yours. ♡</div>
+    <p style="margin:17px auto 20px">Press play and enjoy your little surprise.</p>
+    <button id="song">Listen to your song ♫</button>
+  </div>
+  <div class="small">made with a little extra love</div>
+</main>
+<script>
+  const spotify = "https://open.spotify.com/track/32ShlHZGBYLoybP9pdb87z?si=1BGNfJPER_Oi21yfMzem4g";
+  document.getElementById("surprise").addEventListener("click", () => {
+    document.getElementById("surprise").classList.add("hidden");
+    document.getElementById("after").classList.remove("hidden");
+  });
+  document.getElementById("song").addEventListener("click", () => {
+    window.open(spotify, "_blank", "noopener,noreferrer");
+  });
+  const symbols = ["♡", "♥", "✿"];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement("span");
+    el.className = "float";
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = (Math.random() * 100) + "vw";
+    el.style.animationDuration = (9 + Math.random() * 10) + "s";
+    el.style.animationDelay = (-Math.random() * 15) + "s";
+    el.style.fontSize = (13 + Math.random() * 18) + "px";
+    document.body.appendChild(el);
+  }
+</script>
+</body>
+</html>
