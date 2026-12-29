@@ -8,7 +8,7 @@
 <style>
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; overflow: hidden;
+    margin: 0; min-height: 100vh; overflow-x: hidden; overflow-y: auto; padding: 28px 0;
     display: grid; place-items: center;
     font-family: Georgia, 'Times New Roman', serif;
     color: #653b45;
@@ -24,7 +24,7 @@
     top: 12%; left: 50%; transform: translateX(-50%);
   }
   .card {
-    position: relative; z-index: 2; width: min(90vw, 430px);
+    position: relative; z-index: 2; width: min(92vw, 600px); margin: 18px auto;
     padding: 42px 27px 36px; text-align: center;
     border: 1px solid rgba(255,255,255,.8); border-radius: 28px;
     background: rgba(255, 250, 246, .78);
@@ -47,6 +47,25 @@
   .flower { font-size: 35px; margin-bottom: 10px; }
   .hidden { display: none; }
   .note { margin-top: 20px; font-style: italic; color: #875563; font-size: 17px; line-height: 1.7; }
+  .letter {
+    margin: 22px auto 20px; padding: 20px 18px; border-radius: 18px;
+    background: rgba(255,255,255,.72); border: 1px solid rgba(169,79,102,.16);
+    color: #704752; text-align: start; direction: auto; white-space: pre-wrap;
+    font-family: Arial, sans-serif; font-size: 15px; line-height: 1.95; overflow-wrap: anywhere;
+  }
+  .letter-title { text-align: center; color: #a94f66; margin: 4px 0 12px; }
+  .dear-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 23px; font-weight: 600; font-style: italic;
+    letter-spacing: 3px; text-shadow: 0 2px 10px rgba(169,79,102,.12);
+  }
+  .signature-title {
+    font-family: 'Dancing Script', 'Segoe Script', cursive;
+    font-size: 25px; font-weight: 700; letter-spacing: .4px;
+    line-height: 1.35; color: #a94f66;
+    text-shadow: 0 2px 10px rgba(169,79,102,.15);
+    margin-top: 18px;
+  }
   .float {
     position: fixed; z-index: 1; bottom: -40px; color: rgba(153,76,99,.42);
     animation: rise linear infinite; pointer-events: none;
@@ -65,7 +84,15 @@
   <p>I made this little corner of the internet just for you.</p>
   <button id="surprise">Tap for your surprise ♡</button>
   <div id="after" class="hidden">
-    <div class="note">Some songs just make me think of you.<br>So this one is yours. ♡</div>
+    <div class="note">A little letter, just for you. ♡</div>
+    <div class="letter-title dear-title">DEAR ANAS:</div>
+    <div class="letter" lang="ar" dir="auto">نونو حبيب قلبي و روحي و حياتي كلها بجد سوري الكلام دا اتاخر جدا بس مش فكرت في حاجه كدا اصلا..
+انا بس عايزه اقولك شكرا بجد على كل الوقت الحلو الي انت بتخليني اعيشه و انك على طول جنبي حتى لو انا مزعلاط برضو بتفضل جنبي ف اكتر وقت بحتاجك فيه انت بجد مش مجرد ولد دخل حياتي لا انت دخلت غيرت كل حاجه ف حياتي حسيت اني واحده جديده ببدأ حياه جديده مع شخص بحبه و بيحبني و مستعد يعمل اي حاجه عشاني بجد مبسوطه اننا سوا ي حبيبي و يرب نفضل سوا طول العمر بجد
+اول يوم بعتلك فيه حرفيا بعت ليك و انا خايفه جدا و متوتره و لما بعت ليك رميت الموبايل بعيد و بقيت قاعده باقي اليوم بفكر ايه هيحصل هيرد ولا لا هيعمل ايه هيتكلم ازاي 
+و لما مسكت الموبايل و شوفت ردك حرفيا قلبي وقع و انبسط جدا بجد✨️🫶🏻🫶🏻
+كنت صاحب جدع و بعدها بقيت حبيبي و روحي و حياتي كلها ي قلبي و عيوني انا بحبك جدا جدا و اوعا تفك اني ممكن ابطل احبك او حبي ليك يقل مهما ببقا مدايقه منك او مدايقه عمتا عمر حبي ما بيقل ليك 
+بحبك قد الدنياا و قد البحر و سماكاتوو✨️❤️❤️❤️</div>
+    <div class="letter-title signature-title">FROM YOUR ONLY LOVE: SAMA</div>
     <p style="margin:17px auto 20px">Press play and enjoy your little surprise.</p>
     <button id="song">Listen to your song ♫</button>
   </div>
